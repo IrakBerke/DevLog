@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sprint 4 van mijn O&amp;P Rijk-project: de arcadekast, de iPad, Tsundere en het testen van ons eindproduct.">
+<title>Sprint 4 — Devlog Berke Irak</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+<header class="site-header"><a href="index.html" class="site-title">Devlog — Berke Irak</a><p>Jaar 3 · Semester 1 · Dark Tech / O&amp;P Rijk</p><nav aria-label="Sprints"><a href="index.html">Overzicht</a><a href="sprint-1.html">Sprint 1</a><a href="sprint-2.html">Sprint 2</a><a href="sprint-3.html">Sprint 3</a><a href="sprint-4.html" aria-current="page">Sprint 4</a></nav></header>
+<main id="inhoud" class="sprint-three"><h1>Sprint 4</h1>
+<p>Deze sprint ben ik vooral bezig geweest met het daadwerkelijk maken van ons fysieke prototype voor O&amp;P Rijk. In mijn vorige sprint was ik voornamelijk bezig met het uitzoeken van hoe we dat nou moesten gaan doen. We hebben een aantal dingen toch anders moeten aanpakken dan ik in sprint 3 had gepland, maar uiteindelijk hebben we het wel voor elkaar gekregen om een werkend eindproduct te creëren :)</p>
+
+<nav class="contents" aria-label="Inhoud sprint 4"><strong>In deze sprint</strong><ul><li><a href="#behuizing">De behuizing</a></li><li><a href="#ipad">Van Raspberry Pi naar iPad</a></li><li><a href="#software">Programmeren</a></li><li><a href="#testen">Testen bij O&amp;P Rijk</a></li><li><a href="#reflectie">Reflectie</a></li></ul></nav>
+
+<section id="behuizing"><h2>Het maken van de behuizing</h2>
+<p>Zoals ik in mijn vorige devlog had verteld, had ik al een bestellijst gemaakt voor de kast die we wilden gaan maken. Alleen konden we die bestellijst uiteindelijk niet meer nakomen, dus moesten we met de materialen die we wel konden krijgen zelf aan de slag gaan in het Makerslab. We hebben alle onderdelen van de kast gelaserd en zijn die vervolgens in elkaar gaan zetten.</p>
+<p>We hadden in eerste instantie al een kast gemaakt, alleen was die echt niet stevig genoeg. Hij was heel erg wobbelig, dus in plaats van dat we die kast verder gingen proberen te verstevigen, hebben we gekeken hoe we de platen beter aan elkaar konden vastmaken. We zijn dus eigenlijk weer opnieuw begonnen. We hebben hierbij een methode aangehouden waarbij de platen een soort haakjes aan de zijkanten hebben die in elkaar vallen. Hierdoor konden we de losse onderdelen beter aan elkaar vastmaken. Dit ging gelukkig een stuk beter en zo hebben we alsnog een stevige arcadekast kunnen maken.</p>
+<p>Wat ik vooral heb geleerd van het maken van de kast, is dat iets op papier wel een goed idee kan lijken, maar dat je pas bij het bouwen erachter komt of het ook echt zo werkt. Dat was in ons geval dus ook zo...</p>
+</section>
+
+<section id="ipad"><h2>Van de Raspberry Pi naar een iPad</h2>
+<p>Ik heb deze sprint samen met de AI engineer in mijn groepje gekeken naar de Raspberry Pi. Zoals ik in sprint 3 had aangegeven, was de Raspberry Pi met 8gb aan ram die ik eigenlijk nodig had niet meer beschikbaar bij Romeo. Hierdoor had ik een Raspberry Pi meegekregen met maar 1gb aan ram. We hebben geprobeerd om onze demo hierop aan de praat te krijgen, maar dit werkte niet goed genoeg voor wat wij wilden doen met onze assistent.</p>
+<p>Ik ben toen samen met de AI engineer gaan kijken of we dit misschien op een andere manier konden oplossen. Uiteindelijk zijn we uitgekomen op het gebruiken van een iPad in plaats van de Raspberry Pi. Dit betekende alleen wel dat we de arcadekast die we net hadden gemaakt weer moesten gaan aanpassen. We hebben onderin de kast een extra laag gecreëerd waar de iPad in kon liggen. Het beeld van de iPad wordt dan gereflecteerd in de schuine transparante plaat, waardoor het lijkt alsof het karaktertje in de kast zweeft. Uiteindelijk zijn we dus toch op een hele andere oplossing uitgekomen dan wat ik in mijn vorige sprint had bedacht.</p>
+</section>
+
+<section id="software"><h2>Het programmeren van ons karaktertje</h2>
+<p>Betreft het programmeren ben ik ook bezig geweest met de uitwerking van ons karaktertje voor het hologrameffect. De versie waar we nu mee werken heet Tsundere Exhibition v0.2. Het is eigenlijk één HTML-bestand waar de HTML, CSS en JavaScript allemaal in zitten. Hierdoor kunnen we het openen in de browser, wat ook handig is voor onze iPad.</p>
+<p>Er zitten nu vier verschillende manieren in waarop het karaktertje weergegeven kan worden. Je hebt Static, wat gewoon een gezichtje is, Normal, Body en Liquid. Ook zit er een instellingenmenu in waar we onder andere de grootte, positie, kleuren en de bewegingen van het karaktertje kunnen aanpassen. Wat voor onze kast vooral belangrijk is, is dat we het beeld ook horizontaal of verticaal kunnen spiegelen en de achtergrond zwart kunnen maken. Hiermee kunnen we het beeld goed afstellen op de reflectie in de kast. Daarnaast kunnen we het menu bij het presenteren verbergen, zodat je alleen het karaktertje ziet.</p>
+<p>In de JavaScript wordt er ook gekeken naar het geluid dat binnenkomt. We kunnen de gevoeligheid instellen en er wordt gekeken of er geluid van de bezoeker of van de assistent binnenkomt, als daar aparte audiobronnen voor beschikbaar zijn. Hierdoor kan het karaktertje bijvoorbeeld een andere gezichtsuitdrukking krijgen wanneer het luistert of praat. In het stukje code hieronder is te zien hoe dit in zijn werk gaat. Er wordt eerst gekeken of de assistent aan het praten is (<code>speaking</code>), anders wordt er gekeken of er geluid van de bezoeker is (<code>listening</code>). Na het luisteren lijkt het karaktertje even na te denken (<code>thinking</code>) en daarna gaat het weer naar zijn normale toestand (<code>idle</code>). Dit is gebaseerd op het geluid en de pauzes, dus het betekent niet dat de AI op dat moment daadwerkelijk aan het nadenken is.</p>
+<figure><a href="assets/sprint4/tsundere-code.webp"><img loading="lazy" decoding="async" src="assets/sprint4/tsundere-code.webp" alt="De JavaScript-functie automatic uit Tsundere, die tussen speaking, listening, thinking en idle wisselt." width="920" height="680"></a><figcaption>Een stukje uit de JavaScript-code van Tsundere Exhibition v0.2 (alleen de opmaak is aangepast om het beter leesbaar te maken).</figcaption></figure>
+<p>We hebben ook een testmodus waarin we het geluid kunnen simuleren. Hierdoor kunnen we kijken hoe het karaktertje reageert zonder dat we elke keer een heel gesprek met de assistent hoeven te voeren. Wel hangt het gebruiken van de echte audiobronnen af van wat de browser op het apparaat ondersteunt.</p>
+</section>
+
+<section id="testen"><h2>Ons eindproduct testen bij O&amp;P Rijk</h2>
+<p>Op vrijdag hebben wij ons eindproduct meegenomen naar O&amp;P Rijk en hebben we het bij ongeveer 8 à 9 mensen kunnen testen. Er was toevallig ook een directielid aanwezig, waar ik in mijn vorige devlog al iets over had gezegd. Over het algemeen ging het testen naar mijn mening goed. Meerdere mensen waren erg enthousiast over het resultaat en wat we eraan hadden toegevoegd. Ook het directielid was erg enthousiast over wat we hadden gemaakt, wat ik zelf natuurlijk heel leuk vond om te zien.</p>
+<p>Wel was er één persoon die het karaktertje niet zo aantrekkelijk vond en het wat minder vond dan de anderen. Dat is natuurlijk ook feedback waar we wat aan hebben, omdat niet iedereen op dezelfde manier naar ons karaktertje kijkt. Voor de rest waren de reacties gelukkig voornamelijk positief en waren wij als groep zelf ook tevreden over hoe alles is verlopen.</p>
+</section>
+
+<section id="reflectie"><h2>Wat ik hiervan meeneem</h2>
+<p>Ik ben over het algemeen heel erg tevreden met wat ik deze sprint heb gedaan. We zijn meerdere dingen tegengekomen die niet gingen zoals ik het in eerste instantie had bedacht. Denk bijvoorbeeld aan de Raspberry Pi die we uiteindelijk niet meer hebben gebruikt en de eerste kast die helemaal niet stevig was. Ik vind het daarom ook leuk om te zien dat we er uiteindelijk toch een oplossing voor hebben gevonden en iets werkends hebben kunnen neerzetten.</p>
+<p>Ik denk dat ik goed werk heb verricht en ook goed heb bijgedragen aan het project, zowel bij het bouwen van het fysieke gedeelte als bij het uitzoeken hoe we het beeld van de assistent konden laten werken. Wat ik een volgende keer anders zou doen, is eerder testen of de hardware en de fysieke behuizing ook echt werken voordat we alles helemaal gaan uitwerken. Uiteindelijk ben ik erg tevreden met het resultaat, vooral ook omdat we zagen dat meerdere mensen bij O&amp;P Rijk er zo enthousiast over waren.</p>
+</section>
+<p class="next"><a href="sprint-3.html">← Naar sprint 3</a> · <a href="index.html">Alle sprints</a> · <a href="#inhoud">Naar boven ↑</a></p>
+</main><footer>Berke Irak · HvA Software Engineering</footer>
+</body></html>
