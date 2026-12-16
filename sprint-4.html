@@ -34,23 +34,23 @@
 <p>We hebben uiteindelijk vier verschillende manieren waarop we het karaktertje kunnen weergeven. Je hebt Static, wat gewoon een gezichtje is, Normal, Body en Liquid. Bij de bewegende varianten verandert het karaktertje bijvoorbeeld van gezichtsuitdrukking, knippert het met zijn ogen of verandert de vorm een beetje. Bij Liquid wordt de vorm opgebouwd uit punten die door de JavaScript steeds opnieuw worden berekend. Hierdoor krijg je een vloeiende beweging in plaats van dat het karaktertje steeds precies dezelfde beweging maakt.</p>
 <p>Ik heb ook gewerkt aan het instellingenmenu waarmee we onder andere de grootte, positie, kleuren en bewegingssnelheid van het karaktertje kunnen aanpassen. Wat voor onze kast vooral belangrijk is, is dat we het beeld horizontaal en verticaal kunnen spiegelen, het beeld goed kunnen positioneren en de achtergrond zwart kunnen maken. Hiermee kunnen we het beeld goed afstellen op de reflectie in de kast. Daarnaast worden de gekozen instellingen lokaal opgeslagen, zodat we niet elke keer alles opnieuw hoeven af te stellen. Ook kunnen we het instellingenmenu bij het presenteren verbergen, zodat je uiteindelijk alleen het karaktertje ziet.</p>
 <p>Een ander gedeelte waar ik met JavaScript aan heb gewerkt is het reageren op het geluid dat binnenkomt. Met de Web Audio API wordt het geluid geanalyseerd en kunnen we de gevoeligheid en de drempelwaarde instellen, zodat het karaktertje niet op ieder klein geluidje reageert. Er wordt gekeken of er geluid van de bezoeker of van de assistent binnenkomt, als daar aparte audiobronnen voor beschikbaar zijn. Hierdoor kan het karaktertje bijvoorbeeld een andere gezichtsuitdrukking krijgen wanneer het luistert of praat. Het vereenvoudigde JavaScript-voorbeeld hieronder laat een deel van deze logica zien. Er wordt eerst gekeken of de assistent aan het praten is (<code>speaking</code>), anders wordt er gekeken of er geluid van de bezoeker is (<code>listening</code>). Na het luisteren lijkt het karaktertje even na te denken (<code>thinking</code>) en daarna gaat het weer naar zijn normale toestand (<code>idle</code>). Dit is gebaseerd op het geluid en de pauzes, dus het betekent niet dat de AI op dat moment daadwerkelijk aan het nadenken is.</p>
-<pre style="overflow:auto"><code class="language-javascript">function updateCharacterState(assistantLevel, visitorLevel, threshold) {
-  if (assistantLevel > threshold) return "speaking";
-  if (visitorLevel > threshold) return "listening";
-  return "idle";
+<pre style="overflow-x:auto;background:#161b22;color:#e6edf3;border:1px solid #30363d;border-radius:10px;padding:20px;line-height:1.65;white-space:pre"><code class="language-javascript" style="background:transparent;color:inherit;padding:0;font-family:SFMono-Regular,Consolas,monospace;font-size:14px"><span style="color:#ff7b72">function</span> updateCharacterState(assistantLevel, visitorLevel, threshold) {
+  <span style="color:#ff7b72">if</span> (assistantLevel &gt; threshold) <span style="color:#ff7b72">return</span> <span style="color:#a5d6ff">"speaking"</span>;
+  <span style="color:#ff7b72">if</span> (visitorLevel &gt; threshold) <span style="color:#ff7b72">return</span> <span style="color:#a5d6ff">"listening"</span>;
+  <span style="color:#ff7b72">return</span> <span style="color:#a5d6ff">"idle"</span>;
 }</code></pre>
 <p>Hieronder staat een aanvullend JavaScript-voorbeeld van hoe ik de instellingen lokaal zou kunnen opslaan en weer ophalen.</p>
-<pre style="overflow:auto"><code class="language-javascript">function saveSettings(settings) {
-  localStorage.setItem("tsundereSettings", JSON.stringify(settings));
+<pre style="overflow-x:auto;background:#161b22;color:#e6edf3;border:1px solid #30363d;border-radius:10px;padding:20px;line-height:1.65;white-space:pre"><code class="language-javascript" style="background:transparent;color:inherit;padding:0;font-family:SFMono-Regular,Consolas,monospace;font-size:14px"><span style="color:#ff7b72">function</span> saveSettings(settings) {
+  localStorage.setItem(<span style="color:#a5d6ff">"tsundereSettings"</span>, JSON.stringify(settings));
 }
 
-function loadSettings() {
-  return JSON.parse(localStorage.getItem("tsundereSettings") || "{}");
+<span style="color:#ff7b72">function</span> loadSettings() {
+  <span style="color:#ff7b72">return</span> JSON.parse(localStorage.getItem(<span style="color:#a5d6ff">"tsundereSettings"</span>) || <span style="color:#a5d6ff">"{}"</span>);
 }
 
-function mirrorCharacter(element, horizontal, vertical) {
+<span style="color:#ff7b72">function</span> mirrorCharacter(element, horizontal, vertical) {
   element.style.transform =
-    "scale(" + (horizontal ? -1 : 1) + ", " + (vertical ? -1 : 1) + ")";
+    <span style="color:#a5d6ff">"scale("</span> + (horizontal ? -<span style="color:#79c0ff">1</span> : <span style="color:#79c0ff">1</span>) + <span style="color:#a5d6ff">", "</span> + (vertical ? -<span style="color:#79c0ff">1</span> : <span style="color:#79c0ff">1</span>) + <span style="color:#a5d6ff">")"</span>;
 }</code></pre>
 <p>Ik ben ook bezig geweest met een testmodus waarin we het geluid kunnen simuleren. Hierdoor kunnen we kijken hoe het karaktertje reageert zonder dat we elke keer een heel gesprek met de assistent hoeven te voeren. Wel hangt het gebruiken van de echte audiobronnen af van wat de browser op het apparaat ondersteunt.</p>
 </section>
